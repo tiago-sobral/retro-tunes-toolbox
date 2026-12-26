@@ -1,0 +1,4 @@
+# Allow users in the cdrom group to issue SG_IO commands for raw CD-DA reading.
+# Install to /etc/udev/rules.d/ and run: sudo udevadm control --reload-rules
+KERNEL=="sr[0-9]*", GROUP="cdrom", MODE="0660"
+SUBSYSTEM=="block", ENV{ID_CDROM}=="1", GROUP="cdrom", MODE="0660"

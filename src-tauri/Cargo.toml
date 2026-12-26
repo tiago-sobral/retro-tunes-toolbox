@@ -1,0 +1,57 @@
+[package]
+name = "cd-da-ripper"
+version = "0.1.0"
+description = "Cross-platform preservation-grade CD-DA ripper"
+authors = ["Tiago Sobral"]
+edition = "2024"
+rust-version = "1.99"
+
+[lib]
+name = "cd_da_ripper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "cd-da-ripper"
+path = "src/main.rs"
+
+[[bin]]
+name = "cd-ripper-cli"
+path = "src/bin/cli.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+anyhow = "1"
+thiserror = "2"
+
+# CD-DA reading and disc identification
+cd-da-reader = "1"
+cdtoc = "0.17"
+
+# Encoding and tagging
+libflac-sys = { version = "0.3", features = ["build-flac"] }
+mp3lame-encoder = "0.3"
+lofty = "0.26"
+crc32fast = "1"
+chrono = "0.4"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+
+# Settings / paths
+dirs = "6"
+game-music-emu = "0.5"
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
